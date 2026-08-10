@@ -21,10 +21,16 @@ wheels/
 .installed.cfg
 *.egg
 
+# Large media recording files
+*.webp
+
 # Virtual Environments
 .venv
 venv/
 ENV/
+
+# Database
+discipline_system.db
 
 # IDE & OS
 .vscode/
