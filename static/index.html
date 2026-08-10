@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discipline & Lifestyle OS - AI Life Management System</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">🌱</div>
+                <div class="logo-text">
+                    <span class="brand-name">AURA</span>
+                    <span class="brand-sub">DISCIPLINE OS</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard & Life Tree</span>
+                </button>
+                <button class="nav-item" data-view="scheduler">
+                    <i data-lucide="calendar"></i>
+                    <span>Scheduler & Calendar</span>
+                </button>
+                <button class="nav-item" data-view="goals">
+                    <i data-lucide="target"></i>
+                    <span>Goal Pyramid</span>
+                </button>
+                <button class="nav-item" data-view="habits">
+                    <i data-lucide="flame"></i>
+                    <span>Habit Tracker</span>
+                </button>
+                <button class="nav-item" data-view="workout">
+                    <i data-lucide="dumbbell"></i>
+                    <span>Workout & Yoga</span>
+                </button>
+                <button class="nav-item" data-view="diet">
+                    <i data-lucide="utensils"></i>
+                    <span>Diet & Water</span>
+                </button>
+                <button class="nav-item" data-view="sleep">
+                    <i data-lucide="moon"></i>
+                    <span>Sleep Planner</span>
+                </button>
+                <button class="nav-item" data-view="avoidance">
+                    <i data-lucide="shield-alert"></i>
+                    <span>Avoidance & Detox</span>
+                </button>
+                <button class="nav-item" data-view="focus">
+                    <i data-lucide="timer"></i>
+                    <span>Focus / Pomodoro</span>
+                </button>
+                <button class="nav-item" data-view="mind">
+                    <i data-lucide="smile"></i>
+                    <span>Mind & Journal</span>
+                </button>
+                <button class="nav-item" data-view="finance">
+                    <i data-lucide="wallet"></i>
+                    <span>Financial Discipline</span>
+                </button>
+                <button class="nav-item" data-view="coach">
+                    <i data-lucide="bot"></i>
+                    <span>AI Life Coach</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-chip" onclick="showAuthModal()" style="cursor:pointer;" title="Click to Switch User / Register Profile">
+                    <div class="avatar" id="sidebar-avatar">J</div>
+                    <div class="user-info">
+                        <span class="user-name" id="profile-name">Jay</span>
+                        <span class="user-level" id="profile-level">Switch Profile / Register</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title" id="page-title">Personal Dashboard</h1>
+                    <span class="date-badge" id="live-date">Monday, Aug 10, 2026</span>
+                </div>
+                <div class="header-right">
+                    <!-- SHA 2-Way Voice Agent Toggle -->
+                    <button class="alexa-voice-btn sha-voice-btn" id="alexa-toggle-btn" title="Toggle SHA Female AI Voice Assistant & Listening">
+                        <div class="voice-wave-anim"></div>
+                        <i data-lucide="mic"></i>
+                        <span>SHA Voice Mode (Say "SHA")</span>
+                    </button>
+
+                    <button class="btn btn-sm btn-outline" onclick="showAuthModal()">👤 Profile & Auth</button>
+                    
+                    <div class="live-clock" id="live-clock">06:00:00 AM</div>
+                    
+                    <div class="xp-badge">
+                        <i data-lucide="zap"></i>
+                        <span id="header-xp">0 XP</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SHA Voice Assistant Live Feedback Bar -->
+            <div id="sha-voice-status-bar" class="sha-status-bar" style="display:none;">
+                <div class="sha-pulse-ring"></div>
+                <span id="sha-status-text">🎙️ SHA Listening... Say "SHA, log 500ml water" or "SHA, what is my score?"</span>
+            </div>
+
+            <!-- Alerts Banner -->
+            <div id="alerts-container"></div>
+
+            <!-- View Containers -->
+
+            <!-- 1. DASHBOARD & LIFE TREE VIEW -->
+            <section class="view-content active" id="view-dashboard">
+                <div class="dashboard-grid">
+                    
+                    <!-- 🌱 CENTRAL GAMIFICATION FEATURE: MY LIFE TREE HERO CONTAINER -->
+                    <div class="card life-tree-hero-card">
+                        <div class="life-tree-layout">
+                            
+                            <!-- Left Sub-Panel: Visual Life Tree Showcase -->
+                            <div class="tree-visual-panel">
+                                <div class="tree-stage-header">
+                                    <span class="badge badge-accent" id="tree-type-badge">Personal Life Tree 🌳</span>
+                                    <span class="badge badge-success" id="tree-streak-badge">🔥 1.0× Growth Boost</span>
+                                </div>
+
+                                <div class="tree-art-box">
+                                    <!-- Dynamic Animated SVG Visual Tree -->
+                                    <div class="tree-graphic-container" id="tree-svg-container">
+                                        <!-- Rendered via Javascript -->
+                                    </div>
+                                    <h3 class="tree-stage-title" id="tree-stage-name">Seed 🌱</h3>
+                                    <p class="tree-stage-sub">"Every small successful action nourishes the life tree you are building."</p>
+                                </div>
+
+                                <div class="tree-stats-row">
+                                    <div class="tree-stat">
+                                        <span class="stat-label">❤️ Health</span>
+                                        <span class="stat-val" id="tree-health-val">100%</span>
+                                    </div>
+                                    <div class="tree-stat">
+                                        <span class="stat-label">💧 Water</span>
+                                        <span class="stat-val" id="tree-water-val">0 / 100</span>
+                                    </div>
+                                    <div class="tree-stat">
+                                        <span class="stat-label">🪨 Minerals</span>
+                                        <span class="stat-val" id="tree-minerals-val">6 / 6 Active</span>
+                                    </div>
+                                </div>
+
+                                <div class="minerals-breakdown-grid" id="minerals-grid-container">
+                                    <!-- 7 Mineral Pills -->
+                                </div>
+                            </div>
+
+                            <!-- Right Sub-Panel: Daily Achievement Checklist -->
+                            <div class="checklist-panel">
+                                <div class="checklist-header">
+                                    <h3>📋 TODAY'S ACHIEVEMENT CHECKLIST</h3>
+                                    <span class="badge badge-info" id="checklist-progress-text">0 / 9 Completed</span>
+                                </div>
+
+                                <div class="achievement-items-list" id="achievement-list-container">
+                                    <!-- Achievement Items with Tri-State Controls -->
+                                </div>
+
+                                <div class="checklist-footer">
+                                    <button class="btn btn-lg btn-success save-tree-btn" onclick="saveTreeProgress()">
+                                        🌱 SAVE TODAY'S PROGRESS
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Metric Quick Cards -->
+                    <div class="metrics-row">
+                        <div class="card metric-card">
+                            <div class="metric-icon water"><i data-lucide="droplet"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-title">Hydration</span>
+                                <span class="metric-value" id="dash-water-val">0.0 / 3.0 L</span>
+                                <div class="progress-bar-bg"><div class="progress-fill water" id="dash-water-bar" style="width: 0%;"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="metric-icon workout"><i data-lucide="activity"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-title">Workout Status</span>
+                                <span class="metric-value" id="dash-workout-val">Pending ⏳</span>
+                                <span class="metric-sub" id="dash-workout-sub">Today's Session</span>
+                            </div>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="metric-icon sleep"><i data-lucide="moon"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-title">Sleep Target</span>
+                                <span class="metric-value" id="dash-sleep-val">7.5h Target</span>
+                                <span class="metric-sub">0% Consistency</span>
+                            </div>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="metric-icon streak"><i data-lucide="flame"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-title">Discipline Streak</span>
+                                <span class="metric-value" id="dash-streak-val">0 Days 🌱</span>
+                                <span class="metric-sub">Fresh Start</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 📊 GRAPHICAL ANALYTICS & PERFORMANCE STUDIO -->
+                    <div class="analytics-studio-card card">
+                        <div class="card-header">
+                            <h2><i data-lucide="line-chart"></i> Graphical Analytics & Performance Studio</h2>
+                            <span class="badge badge-accent">Live Visual Insights</span>
+                        </div>
+                        <div class="analytics-charts-grid">
+                            <!-- Chart 1: 7-Day Discipline & Task Trend -->
+                            <div class="chart-box">
+                                <div class="chart-box-header">
+                                    <span class="chart-box-title">📈 7-Day Discipline & Task Completion Trend</span>
+                                </div>
+                                <div class="chart-canvas-container">
+                                    <canvas id="chart-discipline-trend"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Chart 2: Life Tree 6 Mineral Pillars Radar -->
+                            <div class="chart-box">
+                                <div class="chart-box-header">
+                                    <span class="chart-box-title">🕸️ Life Tree Mineral Balance Radar</span>
+                                </div>
+                                <div class="chart-canvas-container">
+                                    <canvas id="chart-minerals-radar"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Chart 3: Tri-State Achievement Distribution -->
+                            <div class="chart-box">
+                                <div class="chart-box-header">
+                                    <span class="chart-box-title">📊 Today's Tri-State Achievement Breakdown</span>
+                                </div>
+                                <div class="chart-canvas-container">
+                                    <canvas id="chart-achievements-bar"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Chart 4: Discipline Score Pillars Weights -->
+                            <div class="chart-box">
+                                <div class="chart-box-header">
+                                    <span class="chart-box-title">🎯 Discipline Score Weight Distribution</span>
+                                </div>
+                                <div class="chart-canvas-container">
+                                    <canvas id="chart-pillars-doughnut"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Dashboard Columns -->
+                    <div class="dashboard-columns">
+
+                        <!-- Left Timeline Schedule -->
+                        <div class="card schedule-timeline-card">
+                            <div class="card-header">
+                                <h3><i data-lucide="clock"></i> Today's Schedule</h3>
+                                <button class="btn btn-sm btn-primary" onclick="autoGenerateSchedule()">⚡ Auto-Plan Day</button>
+                            </div>
+                            <div class="timeline-list" id="dash-timeline-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Right Breakdown & Habits -->
+                        <div class="dashboard-right-col">
+                            <div class="card habit-overview-card">
+                                <div class="card-header">
+                                    <h3><i data-lucide="check-circle-2"></i> Daily Habits</h3>
+                                    <span class="badge badge-success" id="dash-habit-pct">0% Done</span>
+                                </div>
+                                <div class="habit-quick-list" id="dash-habit-list">
+                                    <!-- Habits -->
+                                </div>
+                            </div>
+
+                            <div class="card score-breakdown-card">
+                                <div class="card-header">
+                                    <h3><i data-lucide="pie-chart"></i> Score Pillars</h3>
+                                </div>
+                                <div class="breakdown-list" id="dash-breakdown-list">
+                                    <!-- Pillars -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SCHEDULER & CALENDAR VIEW -->
+            <section class="view-content" id="view-scheduler">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i data-lucide="calendar"></i> Smart Daily Scheduler</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="openAddTaskModal()">+ Add New Task</button>
+                            <button class="btn btn-secondary" onclick="autoGenerateSchedule()">⚡ Auto Generate Timeblocks</button>
+                        </div>
+                    </div>
+                    <div class="scheduler-container">
+                        <div class="tasks-table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Status</th>
+                                        <th>Time</th>
+                                        <th>Task Title</th>
+                                        <th>Category</th>
+                                        <th>Priority</th>
+                                        <th>Location</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scheduler-table-body">
+                                    <!-- Tasks -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. GOAL PYRAMID VIEW -->
+            <section class="view-content" id="view-goals">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i data-lucide="target"></i> Goal Management Pyramid</h2>
+                        <button class="btn btn-primary" onclick="openAddGoalModal()">+ Set New Goal</button>
+                    </div>
+                    <div class="goals-grid" id="goals-container">
+                        <!-- Goal Cards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. HABIT TRACKER VIEW -->
+            <section class="view-content" id="view-habits">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i data-lucide="flame"></i> Habit Matrix & Avoidance Tracker</h2>
+                        <button class="btn btn-primary" onclick="openAddHabitModal()">+ Create Habit</button>
+                    </div>
+                    <div class="habits-matrix-grid" id="habits-container">
+                        <!-- Habits Grid -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. WORKOUT & YOGA VIEW -->
+            <section class="view-content" id="view-workout">
+                <div class="workout-layout">
+                    <div class="card workout-main-card">
+                        <div class="card-header">
+                            <div>
+                                <span class="badge badge-accent" id="workout-day-badge">TODAY'S ROUTINE</span>
+                                <h2 id="workout-plan-title">Chest & Triceps Power</h2>
+                            </div>
+                            <button class="btn btn-success" onclick="logWorkoutSession()">✓ Log Workout Done (+50 XP)</button>
+                        </div>
+                        <div class="exercise-list" id="exercise-list-container">
+                            <!-- Exercises -->
+                        </div>
+                    </div>
+
+                    <div class="card yoga-card">
+                        <div class="card-header">
+                            <h2>🧘 Yoga, Mobility & Breathing</h2>
+                        </div>
+                        <div class="yoga-list" id="yoga-list-container">
+                            <!-- Yoga routines -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. DIET & WATER VIEW -->
+            <section class="view-content" id="view-diet">
+                <div class="diet-grid">
+                    <div class="card water-tracker-card">
+                        <div class="card-header">
+                            <h2>💧 Hydration Log</h2>
+                            <span class="badge badge-info" id="diet-water-pct">0%</span>
+                        </div>
+                        <div class="water-visual">
+                            <div class="water-bottle-meter">
+                                <div class="water-fill" id="water-fill-level" style="height: 0%;"></div>
+                            </div>
+                            <div class="water-controls">
+                                <h3 id="diet-water-text">0.0 / 3.0 L</h3>
+                                <p>Stay hydrated to boost cognitive focus by 20%</p>
+                                <div class="btn-group">
+                                    <button class="btn btn-outline" onclick="addWater(250)">+ 250 ml Glass</button>
+                                    <button class="btn btn-outline" onclick="addWater(500)">+ 500 ml Bottle</button>
+                                    <button class="btn btn-outline" onclick="addWater(750)">+ 750 ml Bottle</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card diet-summary-card">
+                        <div class="card-header">
+                            <h2>🥗 Macro & Diet Planner</h2>
+                            <button class="btn btn-secondary" onclick="generateSmartMealPlanUI()">⚡ Generate 7-Day Plan</button>
+                        </div>
+                        <div class="macros-summary">
+                            <div class="macro-box">
+                                <span class="macro-num" id="macro-cals">0</span>
+                                <span class="macro-lbl">Calories (kcal)</span>
+                            </div>
+                            <div class="macro-box">
+                                <span class="macro-num" id="macro-protein">0g</span>
+                                <span class="macro-lbl">Protein</span>
+                            </div>
+                            <div class="macro-box">
+                                <span class="macro-num" id="macro-carbs">0g</span>
+                                <span class="macro-lbl">Carbs</span>
+                            </div>
+                            <div class="macro-box">
+                                <span class="macro-num" id="macro-fat">0g</span>
+                                <span class="macro-lbl">Fats</span>
+                            </div>
+                        </div>
+                        <div class="meals-list" id="meals-list-container">
+                            <!-- Meals -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. SLEEP PLANNER VIEW -->
+            <section class="view-content" id="view-sleep">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>😴 Sleep & Wind-Down Routine</h2>
+                        <button class="btn btn-primary" onclick="logSleepModal()">Log Last Night's Sleep</button>
+                    </div>
+                    <div class="sleep-container">
+                        <div class="winddown-checklist">
+                            <h3>🌙 Nightly Wind-Down Checklist</h3>
+                            <div id="winddown-items-container">
+                                <!-- Checklist -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. AVOIDANCE & DETOX VIEW -->
+            <section class="view-content" id="view-avoidance">
+                <div class="avoidance-layout">
+                    <div class="card detox-card">
+                        <div class="card-header">
+                            <h2>📵 Digital Detox & App Limits</h2>
+                        </div>
+                        <div class="detox-list" id="detox-limits-container">
+                            <!-- App limits -->
+                        </div>
+                    </div>
+
+                    <div class="card impulse-card">
+                        <div class="card-header">
+                            <h2>🛒 Smart Shopping Avoidance Checker</h2>
+                        </div>
+                        <div class="impulse-form">
+                            <p>Before making an impulse purchase, answer these 3 questions:</p>
+                            <div class="form-group">
+                                <label>Item Name & Price (₹)</label>
+                                <div class="input-row">
+                                    <input type="text" id="imp-name" placeholder="e.g. Wireless Headphones">
+                                    <input type="number" id="imp-price" placeholder="4999">
+                                </div>
+                            </div>
+                            <div class="form-group-checkboxes">
+                                <label><input type="checkbox" id="imp-needed"> Is this an absolute necessity?</label>
+                                <label><input type="checkbox" id="imp-budgeted"> Is this already budgeted for this month?</label>
+                                <label><input type="checkbox" id="imp-urgent"> Do you need this urgently today?</label>
+                            </div>
+                            <button class="btn btn-primary" onclick="checkImpulsePurchase()">Evaluate Purchase Decision</button>
+                            
+                            <div class="impulse-result-box" id="impulse-result" style="display:none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. FOCUS / POMODORO VIEW -->
+            <section class="view-content" id="view-focus">
+                <div class="card focus-card">
+                    <div class="focus-timer-container">
+                        <span class="focus-subtitle">DEEP WORK POMODORO STUDIO</span>
+                        <div class="timer-display" id="pomodoro-timer">25:00</div>
+                        <div class="focus-task-name" id="pomodoro-task-label">Task: System Architecture & Coding</div>
+                        <div class="timer-controls">
+                            <button class="btn btn-lg btn-success" id="pomo-start-btn" onclick="togglePomodoroTimer()">Start Focus Session</button>
+                            <button class="btn btn-lg btn-outline" onclick="resetPomodoroTimer()">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. MIND & JOURNAL VIEW -->
+            <section class="view-content" id="view-mind">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🧠 Mood Tracking & Daily Reflection Journal</h2>
+                    </div>
+                    <div class="mind-container">
+                        <div class="mood-selector">
+                            <h3>How are you feeling right now?</h3>
+                            <div class="mood-btns">
+                                <button class="mood-btn" onclick="selectMood('Great')">😄 Great</button>
+                                <button class="mood-btn" onclick="selectMood('Good')">🙂 Good</button>
+                                <button class="mood-btn" onclick="selectMood('Okay')">😐 Okay</button>
+                                <button class="mood-btn" onclick="selectMood('Low')">😔 Low</button>
+                                <button class="mood-btn" onclick="selectMood('Tired')">😴 Tired</button>
+                                <button class="mood-btn" onclick="selectMood('Stressed')">😰 Stressed</button>
+                            </div>
+                        </div>
+                        <div class="journal-form">
+                            <h3>📔 Nightly Journal Entry</h3>
+                            <div class="form-group"><label>What went well today?</label><input type="text" id="j-well"></div>
+                            <div class="form-group"><label>What could be improved?</label><input type="text" id="j-wrong"></div>
+                            <div class="form-group"><label>What am I grateful for?</label><input type="text" id="j-gratitude"></div>
+                            <button class="btn btn-primary" onclick="saveJournalEntry()">Save Daily Journal</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. FINANCE VIEW -->
+            <section class="view-content" id="view-finance">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>💰 Financial Discipline</h2>
+                    </div>
+                    <div class="finance-grid">
+                        <div class="finance-summary-box">
+                            <span class="fin-title">Monthly Budget</span>
+                            <span class="fin-val" id="fin-budget">₹50,000</span>
+                        </div>
+                        <div class="finance-summary-box">
+                            <span class="fin-title">Total Expenses</span>
+                            <span class="fin-val expense" id="fin-expenses">₹0</span>
+                        </div>
+                        <div class="finance-summary-box">
+                            <span class="fin-title">Remaining Savings</span>
+                            <span class="fin-val remaining" id="fin-remaining">₹50,000</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12. AI LIFE COACH VIEW -->
+            <section class="view-content" id="view-coach">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🤖 AI Personal Life Coach Insights</h2>
+                    </div>
+                    <div class="coach-container" id="coach-insights-container">
+                        <!-- AI Insights -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- AUTHENTICATION & REGISTRATION MODAL -->
+    <div class="modal-overlay" id="auth-modal" style="display: none;">
+        <div class="modal-card" style="width: 520px;">
+            <div class="modal-header">
+                <h3 id="auth-modal-title">🔐 User Profile & Login</h3>
+                <button class="close-btn" onclick="closeAuthModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-login-btn" onclick="switchAuthTab('login')">Login</button>
+                    <button class="auth-tab" id="tab-register-btn" onclick="switchAuthTab('register')">New Registration (Seed 🌱)</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div id="auth-form-login">
+                    <div class="form-group" style="margin-top:16px;">
+                        <label>Username</label>
+                        <input type="text" id="login-username" placeholder="Enter username (e.g. jay)">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••">
+                    </div>
+                    <button class="btn btn-primary btn-lg" style="width:100%; margin-top:16px;" onclick="handleLoginSubmit()">
+                        Access My Profile & Life Tree
+                    </button>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="auth-form-register" style="display: none;">
+                    <div class="form-group" style="margin-top:16px;">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" placeholder="e.g. Jay">
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="reg-username" placeholder="Create username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-password" placeholder="Create password">
+                    </div>
+                    <div class="form-row" style="display:flex; gap:12px;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Wake Time</label>
+                            <input type="text" id="reg-waketime" value="06:00">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Sleep Time</label>
+                            <input type="text" id="reg-sleeptime" value="22:30">
+                        </div>
+                    </div>
+                    <div class="form-row" style="display:flex; gap:12px;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Daily Water Goal (ml)</label>
+                            <input type="number" id="reg-water" value="3000">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Monthly Budget (₹)</label>
+                            <input type="number" id="reg-budget" value="50000">
+                        </div>
+                    </div>
+                    <button class="btn btn-success btn-lg" style="width:100%; margin-top:16px;" onclick="handleRegisterSubmit()">
+                        🌱 Register Profile & Plant Life Seed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Modal -->
+    <div class="modal-overlay" id="generic-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Create Task</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic Modal Content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
